@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINLIGHT — weave a chain of words</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script src="words.js"></script>
+<script src="game.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <h1>⛭ CHAINLIGHT</h1>
+    <p class="tagline">Weave a chain of words — keep the lantern lit.</p>
+  </header>
+
+  <!-- TITLE / HOW TO PLAY -->
+  <section id="screen-title" class="panel">
+    <h2>How to play</h2>
+    <ul class="rules">
+      <li>🔗 <b>Chain rule:</b> every word you type must <b>start with the last letter</b> of the word before it. LANTERN → NEST → TIDE → ECHO…</li>
+      <li>✨ <b>Spark letter:</b> each round a letter glows gold. Slip it into your word for <b>+30 points and +2 seconds</b>.</li>
+      <li>⏱ <b>Beat the clock:</b> you start with <b>90 seconds</b>. Every good word adds <b>+4 seconds</b>. When the lantern burns down, the game ends.</li>
+      <li>❤ <b>Three lives:</b> a wrong word costs one life. Chain words in a row to raise your <b>combo multiplier (up to ×4)</b>.</li>
+      <li>📖 Words must be real English words, 3–8 letters, from the lantern's word list — and you can't repeat a word in one chain.</li>
+    </ul>
+    <p class="controls">Controls: type a word, press <span class="key">Enter</span> (or click <b>Light it</b>). Mouse works for every button. No install, no network — just you and the chain.</p>
+    <div class="center"><button id="btn-start">▶ &nbsp;Light the lantern</button></div>
+    <p class="twist"><b>The twist:</b> most word games hand you a fixed grid. Here the board <i>is</i> your last word — every answer rewrites the only rule that matters: its final letter. A great chain is part vocabulary, part luck, part nerve.</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" hidden>
+    <div class="play-grid">
+      <div class="panel chain-box">
+        <h3>Your chain</h3>
+        <div id="chain-list"></div>
+        <div class="input-row">
+          <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
+                 maxlength="8" placeholder="TYPE A WORD" aria-label="Type your word">
+          <button id="btn-submit">Light it ⏎</button>
+        </div>
+        <p class="hint">Next word must start with <b id="need-letter">—</b></p>
+        <p id="feedback" class="feedback info"></p>
+      </div>
+      <div class="side">
+        <div class="stat"><div class="label">Time left</div><div class="value" id="time-num">90s</div><div class="time-bar"><div id="time-fill"></div></div></div>
+        <div class="stat"><div class="label">Score</div><div class="value gold" id="score-num">0</div></div>
+        <div class="stat"><div class="label">Combo</div><div class="value" id="combo-num">x1</div></div>
+        <div class="stat"><div class="label">Chain length</div><div class="value" id="chain-num">1</div></div>
+        <div class="stat"><div class="label">Lives</div><div class="value" id="lives-num">●●●</div></div>
+        <div class="stat spark-box"><div class="label">✨ Spark letter · +30</div><div class="value gold" id="spark-letter">A</div></div>
+        <div class="quit-row"><button id="btn-title" class="ghost">Back to title</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="panel" hidden>
+    <h2 class="center" id="end-reason">Time's up.</h2>
+    <div class="end-score" id="final-score">0</div>
+    <p class="center" style="color:#b9c4e8;margin:6px 0 0">final score</p>
+    <div class="end-stats">
+      <div><div class="label">Chain</div><div class="value" id="final-chain">—</div></div>
+      <div><div class="label">Longest word</div><div class="value" id="final-longest">—</div></div>
+      <div><div class="label">Best combo</div><div class="value" id="final-combo">—</div></div>
+    </div>
+    <h3 class="center">Your chain</h3>
+    <div id="end-chain-list"></div>
+    <div class="center"><button id="btn-again">↻ &nbsp;Play again</button></div>
+  </section>
+
+  <footer>CHAINLIGHT — an original word game. No network, no account, just words.</footer>
+</div>
+</body>
+</html>
